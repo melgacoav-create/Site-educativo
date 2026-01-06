@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Central de Segurança Financeira</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!--
+SIMULAÇÃO EDUCACIONAL
+Este site não coleta, não armazena e não envia dados.
+-->
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #020617;
+  color: #e5e7eb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.app {
+  background: #020617;
+  border-radius: 14px;
+  max-width: 420px;
+  width: 100%;
+  padding: 25px;
+  box-shadow: 0 0 40px rgba(0,0,0,0.7);
+}
+
+h1 {
+  font-size: 20px;
+  text-align: center;
+}
+
+p.sub {
+  font-size: 13px;
+  color: #94a3b8;
+  text-align: center;
+}
+
+label {
+  font-size: 13px;
+  margin-top: 12px;
+  display: block;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #1e293b;
+  background: #020617;
+  color: #f8fafc;
+  margin-top: 5px;
+}
+
+button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 10px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.loading, .result {
+  display: none;
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.loading {
+  text-align: center;
+  color: #93c5fd;
+}
+
+.risco {
+  background: #7f1d1d;
+}
+
+.ok {
+  background: #14532d;
+}
+
+footer {
+  margin-top: 18px;
+  font-size: 11px;
+  color: #64748b;
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<h1>Central de Segurança Financeira</h1>
+<p class="sub">Análise preventiva de transações suspeitas</p>
+
+<label>Nome completo</label>
+<input type="text" placeholder="Digite seu nome">
+
+<label>CPF</label>
+<input type="text" id="cpf" placeholder="000.000.000-00" maxlength="14">
+
+<label>Número do cartão</label>
+<input type="text" id="cartao" placeholder="0000 0000 0000 0000" maxlength="19">
+
+<button onclick="analisar()">Iniciar análise</button>
+
+<div class="loading" id="loading">
+🔄 Analisando informações...<br>
+Validando BIN • risco • padrão
+</div>
+
+<div class="result" id="resultado"></div>
+
+<footer>
+⚠️ Simulação educacional • Nenhum dado é armazenado
+</footer>
+
+</div>
+
+<script>
+function mascaraCPF(e) {
+  e.value = e.value.replace(/\D/g, "")
+  .replace(/(\d{3})(\d)/, "$1.$2")
+  .replace(/(\d{3})(\d)/, "$1.$2")
+  .replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+}
+
+function mascaraCartao(e) {
+  e.value = e.value.replace(/\D/g, "")
+  .replace(/(\d{4})(\d)/, "$1 $2")
+  .replace(/(\d{4})(\d)/, "$1 $2")
+  .replace(/(\d{4})(\d)/, "$1 $2");
+}
+
+document.getElementById("cpf").addEventListener("input", function(){mascaraCPF(this)});
+document.getElementById("cartao").addEventListener("input", function(){mascaraCartao(this)});
+
+function analisar() {
+  const loading = document.getElementById("loading");
+  const resultado = document.getElementById("resultado");
+
+  resultado.style.display = "none";
+  loading.style.display = "block";
+
+  setTimeout(() => {
+    loading.style.display = "none";
+    resultado.style.display = "block";
+
+    if (Math.random() < 0.6) {
+      resultado.className = "result risco";
+      resultado.innerHTML = `
+      ⚠️ ALERTA DE SEGURANÇA<br><br>
+      Indícios compatíveis com coleta indevida de dados.<br><br>
+      Nunca informe dados fora de canais oficiais.
+      `;
+    } else {
+      resultado.className = "result ok";
+      resultado.innerHTML = `
+      ✅ ANÁLISE CONCLUÍDA<br><br>
+      Nenhum padrão crítico identificado nesta simulação.
+      `;
+    }
+  }, 2000);
+}
+</script>
+
+</body>
+</html>
